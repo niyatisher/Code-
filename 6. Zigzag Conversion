@@ -1,0 +1,42 @@
+#include <string>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+class Solution {
+public:
+    string convert(string s, int numRows) {
+        // Edge case: If there is only 1 row or the string is shorter than numRows,
+        // the zigzag pattern is identical to the original string.
+        if (numRows == 1 || numRows >= s.length()) {
+            return s;
+        }
+
+        // Create a vector of strings to represent each row
+        vector<string> rows(numRows);
+        int currentRow = 0;
+        bool goingDown = false;
+
+        // Place each character into its respective row
+        for (char c : s) {
+            rows[currentRow] += c;
+            
+            // Reverse direction when hitting the top or bottom row
+            if (currentRow == 0 || currentRow == numRows - 1) {
+                goingDown = !goingDown;
+            }
+            
+            // Move up or down
+            currentRow += goingDown ? 1 : -1;
+        }
+
+        // Combine all rows into a single result string
+        string result;
+        for (const string& row : rows) {
+            result += row;
+        }
+
+        return result;
+    }
+};
